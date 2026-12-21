@@ -28,7 +28,8 @@ function Navbar() {
   const navBarContentMiddle = [
     { name: "HOME", path: "/Purvish_Portfolio" },
     { name: "ABOUT", path: "/Purvish_Portfolio/about" },
-    { name: "PROJECTS", path: "/Purvish_Portfolio/projects" },
+    { name: "SERVICES", path: "/Purvish_Portfolio/Services" },
+    { name: "TECH PROJECTS", path: "/Purvish_Portfolio/projects" },
     { name: "LET'S TALK?", path: "/Purvish_Portfolio/LetsTalk" },
   ];
 
@@ -66,7 +67,9 @@ function Navbar() {
   }, [isToggled]);
 
   return (
-    <div className={`${bgColor} bg-opacity-30 transition-all z-50 sticky top-0 flex justify-between items-center pl-4 py-4 lg:px-4 lg:pl-5`}>
+    <div className={`${bgColor} bg-opacity-30 transition-all z-50 fixed top-0 left-0 w-full
+  h-16 lg:h-20 flex justify-between items-center
+  pl-4 lg:px-4 lg:pl-5`}>
       <li className="text-2xl ml-2 hover:scale-105 transition-all list-none sm:text-3xl sm:ml-4 md:text-4xl md:ml-5 lg:text-5xl lg:ml-6">
         <Link className={`${webMode === "Light" ? "text-DarkColor" : "text-gray-300"} active font-kanit font-bold`} to="/Purvish_Portfolio">
           {navBarText}

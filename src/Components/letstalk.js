@@ -1,33 +1,43 @@
+
 import React, { useState, useContext } from "react";
-import { FaPaperPlane, FaRedo, FaUser, FaEnvelope, FaCommentDots, FaStar } from 'react-icons/fa';
-import emailjs from '@emailjs/browser';
+import {
+  FaPaperPlane,
+  FaUser,
+  FaEnvelope,
+  FaCommentDots,
+  FaArrowRight,
+  FaCalendarAlt,
+  FaRegClock,
+  FaCheckCircle
+} from "react-icons/fa";
+
+import emailjs from "@emailjs/browser";
 import { WebModeContext } from "./WebModeContext";
-import Swal from "sweetalert2"; // ✅ Import SweetAlert2
+import Swal from "sweetalert2";
 
 function LetsTalk() {
   const { webMode } = useContext(WebModeContext);
-  document.body.style.overflow = "hidden auto";
+  const isLight = webMode === "Light";
 
-  const [formData, setFormData] = useState({ name: '', email: '', feedback: '', rating: '' });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    feedback: ""
+  });
+
   const [loading, setLoading] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   const sendEmail = (e) => {
     e.preventDefault();
-
-    if (!formData.name || !formData.email || !formData.feedback || !formData.rating) {
-      Swal.fire({
-        icon: "warning",
-        title: "Oops...",
-        text: "Please fill in all fields before submitting!",
-        confirmButtonColor: "#3085d6",
-      });
-      return;
-    }
 
     setLoading(true);
 
@@ -35,87 +45,286 @@ function LetsTalk() {
       user_name: formData.name,
       user_email: formData.email,
       message: formData.feedback,
-      rating: formData.rating,
-      to_name: "Purvish Sharma",
+      rating: "Not provided",
+      to_name: "Purvish Sharma"
     };
 
-    emailjs.send('service_z7r4rtd', 'template_wfwfwsi', emailParams, 'EHOESy6pHMf-5STpw')
+    emailjs
+      .send(
+        "service_z7r4rtd",
+        "template_wfwfwsi",
+        emailParams,
+        "EHOESy6pHMf-5STpw"
+      )
       .then(() => {
         Swal.fire({
           icon: "success",
-          title: "Message Sent Successfully!",
-          text: "I'll get back to you soon 😊",
-          showConfirmButton: false,
-          timer: 3000,
+          title: "Message Sent!",
+          text: "Thanks for reaching out. I'll get back to you soon!",
+          confirmButtonColor: "#171717",
+          background: isLight ? "#ecdfcc" : "#172326",
+          color: isLight ? "#171717" : "#ffffff"
         });
-        setFormData({ name: '', email: '', feedback: '', rating: '' });
+
+        setFormData({
+          name: "",
+          email: "",
+          feedback: ""
+        });
       })
       .catch((error) => {
         Swal.fire({
           icon: "error",
-          title: "Failed to Send 😢",
+          title: "Something went wrong!",
           text: error.text || "Please try again later.",
-          confirmButtonColor: "#d33",
+          confirmButtonColor: "#d33"
         });
       })
       .finally(() => setLoading(false));
   };
 
-  return (
-    <div className='flex justify-center mt-10 mb-10 px-4'>
-      <div className={`w-full max-w-2xl p-8 ${webMode === "Light" ? "bg-transparent" : "bg-DarkModeBg"}`}>
-        <h2 className={`text-2xl sm:text-3xl font-bold text-center font-Karla ${webMode === "Light" ? "text-black" : "text-white"}`}>SEND ME AN EMAIL</h2>
-        <p className='text-gray-400 text-center mb-6 text-sm sm:text-base'>I am very responsive to messages!</p>
-        
-        {loading && (
-          <div className="w-full bg-gray-300 h-2 rounded overflow-hidden">
-            <div className="bg-blue-500 h-full animate-pulse"></div>
-          </div>
-        )}
+  const inputClass = `w-full rounded-xl px-5 py-4 font-Karla text-base outline-none border transition-all duration-300 focus:ring-2 focus:ring-amber-600/40 ${
+    isLight
+      ? "bg-white/70 border-black/10 text-black placeholder:text-gray-500 focus:border-amber-700"
+      : "bg-[#20292b] border-white/10 text-white placeholder:text-gray-400 focus:border-amber-500"
+  }`;
 
-        <form onSubmit={sendEmail} className='space-y-6 mt-4'>
-          <div>
-            <label className={`flex items-center ${webMode === "Light" ? "text-black" : "text-white"} text-sm sm:text-base`}><FaUser className='mr-2'/> Name:</label>
-            <input type='text' name='name' value={formData.name} onChange={handleInputChange} required 
-              className='w-full p-3 border-2 border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400' 
-              placeholder='Your Name' />
+  const mutedText = isLight ? "text-gray-600" : "text-gray-400";
+
+  return (
+    <section
+      className={`min-h-screen w-full px-5 sm:px-10 lg:px-20 py-16 lg:py-24 ${
+        isLight
+          ? "bg-transparent text-[#171717]"
+          : "bg-DarkModeBg text-white"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto">
+
+        {/* Page Heading */}
+        {/* <div className="mb-14 lg:mb-20">
+          <p className="font-Karla font-bold uppercase tracking-[4px] text-sm text-amber-600 mb-4">
+            HAVE A PROJECT IN MIND?
+          </p>
+
+          <h1 className="font-Teko font-bold text-6xl sm:text-7xl lg:text-8xl leading-[0.9]">
+            LET'S TALK<span className="text-amber-600">.</span>
+          </h1>
+
+          <p className={`font-Karla text-base sm:text-lg mt-5 max-w-xl ${mutedText}`}>
+            Good things start with a conversation. Tell me what you're
+            working on, what you need help with, or simply say hello.
+          </p>
+        </div> */}
+
+        {/* Main Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+
+          {/* Left Column */}
+          <div className="flex flex-col justify-center h-full">
+
+            <div>
+              <h2 className="font-Teko text-4xl sm:text-5xl font-semibold leading-tight mb-5">
+                GOT SOMETHING
+                <br />
+                IN MIND?
+              </h2>
+
+              <p className={`font-Karla text-lg leading-relaxed max-w-md ${mutedText}`}>
+                Whether you need help managing orders, handling customers,
+                organising business operations or managing your daily
+                workload, I'd love to hear about it.
+              </p>
+
+              <div className="mt-10 space-y-6">
+
+                <div className="flex items-center gap-4">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                    isLight ? "bg-black text-white" : "bg-[#ecdfcc] text-black"
+                  }`}>
+                    <FaEnvelope size={18} />
+                  </div>
+
+                  <div>
+                    <p className={`font-Karla text-sm ${mutedText}`}>
+                      Prefer sending a message?
+                    </p>
+                    <p className="font-Karla font-bold text-lg">
+                      Use the contact form
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                    isLight ? "bg-black text-white" : "bg-[#ecdfcc] text-black"
+                  }`}>
+                    <FaRegClock size={18} />
+                  </div>
+
+                  <div>
+                    <p className={`font-Karla text-sm ${mutedText}`}>
+                      Response time
+                    </p>
+                    <p className="font-Karla font-bold text-lg">
+                      I'll get back to you as soon as I can.
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            {/* Calendly CTA */}
+            <div className={`mt-14 p-7 sm:p-8 rounded-2xl border ${
+              isLight
+                ? "border-black/10 bg-white/30"
+                : "border-white/10 bg-[#172326]"
+            }`}>
+              <div className="flex items-center gap-3 mb-3">
+                <FaCalendarAlt className="text-amber-600 text-xl" />
+                <p className="font-Karla font-bold text-lg">
+                  Prefer a face-to-face conversation?
+                </p>
+              </div>
+
+              <p className={`font-Karla text-sm leading-relaxed mb-6 ${mutedText}`}>
+                Book a convenient 30-minute slot on my calendar.
+                Let's discuss how I can support your business.
+              </p>
+
+              <a
+                href="https://calendly.com/premsharma786zx/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center justify-center gap-3 px-6 py-3 rounded-lg font-Karla font-bold text-sm transition-all duration-300 hover:gap-5 ${
+                  isLight
+                    ? "bg-black text-white hover:bg-amber-600"
+                    : "bg-[#ecdfcc] text-black hover:bg-amber-500"
+                }`}
+              >
+                Schedule a Meeting
+                <FaArrowRight />
+              </a>
+            </div>
           </div>
-          <div>
-            <label className={`flex items-center ${webMode === "Light" ? "text-black" : "text-white"} text-sm sm:text-base`}><FaEnvelope className='mr-2'/> Email:</label>
-            <input type='email' name='email' value={formData.email} onChange={handleInputChange} required 
-              className='w-full p-3 border-2 border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400' 
-              placeholder='Your Email' />
+
+          {/* Right Column - Contact Form */}
+          <div className={`rounded-2xl p-6 sm:p-9 lg:p-10 border ${
+            isLight
+              ? "bg-white/50 border-black/10 shadow-xl shadow-black/5"
+              : "bg-[#172326] border-white/10 shadow-xl shadow-black/20"
+          }`}>
+
+            <div className="mb-8">
+              <h2 className="font-Teko font-semibold text-4xl sm:text-5xl">
+                SEND A MESSAGE
+              </h2>
+
+              <p className={`font-Karla mt-2 ${mutedText}`}>
+                Fill in the details below and I'll be in touch.
+              </p>
+            </div>
+
+            <form onSubmit={sendEmail} className="space-y-6">
+
+              {/* Name */}
+              <div>
+                <label className="flex items-center gap-2 font-Karla font-bold text-sm mb-3">
+                  <FaUser className="text-amber-600" />
+                  YOUR NAME
+                </label>
+
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  required
+                  placeholder="Enter your name"
+                  className={inputClass}
+                />
+              </div>
+
+              {/* Email */}
+              <div>
+                <label className="flex items-center gap-2 font-Karla font-bold text-sm mb-3">
+                  <FaEnvelope className="text-amber-600" />
+                  YOUR EMAIL
+                </label>
+
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  required
+                  placeholder="Enter your email address"
+                  className={inputClass}
+                />
+              </div>
+
+              {/* Message */}
+              <div>
+                <label className="flex items-center gap-2 font-Karla font-bold text-sm mb-3">
+                  <FaCommentDots className="text-amber-600" />
+                  YOUR MESSAGE
+                </label>
+
+                <textarea
+                  name="feedback"
+                  value={formData.feedback}
+                  onChange={handleInputChange}
+                  required
+                  rows="6"
+                  placeholder="Tell me a little about what you have in mind..."
+                  className={`${inputClass} resize-none`}
+                />
+              </div>
+
+              {/* Submit */}
+              <button
+                type="submit"
+                disabled={loading}
+                className={`w-full flex items-center justify-center gap-3 py-4 px-6 rounded-xl font-Karla font-bold transition-all duration-300 hover:scale-[1.02] ${
+                  isLight
+                    ? "bg-black text-white hover:bg-amber-600"
+                    : "bg-[#ecdfcc] text-black hover:bg-amber-500"
+                } ${
+                  loading ? "opacity-60 cursor-not-allowed" : ""
+                }`}
+              >
+                {loading ? (
+                  "SENDING YOUR MESSAGE..."
+                ) : (
+                  <>
+                    <FaPaperPlane />
+                    SEND MESSAGE
+                    <FaArrowRight />
+                  </>
+                )}
+              </button>
+
+              <p className={`text-center text-xs font-Karla ${mutedText}`}>
+                <FaCheckCircle className="inline mr-1 text-amber-600" />
+                Your message will be sent directly to my inbox.
+              </p>
+
+            </form>
           </div>
-          <div>
-            <label className={`flex items-center ${webMode === "Light" ? "text-black" : "text-white"} text-sm sm:text-base`}><FaCommentDots className='mr-2'/> Message:</label>
-            <textarea name='feedback' value={formData.feedback} onChange={handleInputChange} required 
-              className='w-full p-3 border-2 border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400' 
-              rows='4' placeholder='Your Feedback'></textarea>
-          </div>
-          <div>
-            <label className={`${webMode === "Light" ? "text-black" : "text-white"} text-sm sm:text-base`}>Rating:</label>
-            <select name='rating' value={formData.rating} onChange={handleInputChange} required 
-              className='ml-2 border-2 border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-400'>
-              <option value=''>Choose...</option>
-              <option value='1'>1 ⭐</option>
-              <option value='2'>2 ⭐⭐</option>
-              <option value='3'>3 ⭐⭐⭐</option>
-              <option value='4'>4 ⭐⭐⭐⭐</option>
-              <option value='5'>5 ⭐⭐⭐⭐⭐</option>
-            </select>
-          </div>
-          <div className='flex flex-col sm:flex-row justify-between gap-4'>
-            <button type='submit' disabled={loading} className={`w-full sm:w-auto bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded flex items-center justify-center ${loading ? "opacity-50 cursor-not-allowed" : ""}`}>
-              {loading ? "Sending..." : <> <FaPaperPlane className='mr-2' /> Submit</>}
-            </button>
-            <button type='button' onClick={() => setFormData({ name: '', email: '', feedback: '', rating: '' })} 
-              className='w-full sm:w-auto bg-gray-300 hover:bg-gray-400 text-black font-bold py-2 px-4 rounded flex items-center justify-center'>
-              <FaRedo className='mr-2' /> Reset
-            </button>
-          </div>
-        </form>
+        </div>
+
+        {/* Bottom Note */}
+        <div className={`mt-20 pt-8 border-t text-center ${
+          isLight ? "border-black/10" : "border-white/10"
+        }`}>
+          <p className={`font-Karla text-sm ${mutedText}`}>
+            No complicated process. Just a conversation.
+          </p>
+        </div>
+
       </div>
-    </div>
+    </section>
   );
 }
 

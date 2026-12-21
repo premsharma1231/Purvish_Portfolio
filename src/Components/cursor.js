@@ -59,7 +59,7 @@ const Cursor = () => {
             <div
                 className="fixed w-6 h-6 border-none bg-black opacity-50 rounded-full pointer-events-none transition-all duration-0 ease-out z-50"
                 style={{
-                    left: `${position.x - 12}px`,
+                    left: `${position.x - 12.9}px`,
                     top: `${position.y - 12}px`,
                 }}
             />

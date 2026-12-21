@@ -1,24 +1,18 @@
 import React from 'react';
 import '../button.scss';
 
-const Button = ({ as, children, filled, secondary, ...rest }) => {
-  const Element = as || 'button'; // Default to 'button' if no `as` prop is passed
+const Button = ({
+  as: Element = 'button',
+  children,
+  className = '',
+  ...rest
+}) => {
   return (
     <Element
-      className={`dir-control ${
-        secondary ? 'dir-control--secondary' : ''
-      } ${filled ? 'dir-control--filled' : ''}`}
+      className={`normal-button ${className}`}
       {...rest}
     >
       {children}
-      <span />
-      <span />
-      <span />
-      <span />
-      <b aria-hidden="true">{children}</b>
-      <b aria-hidden="true">{children}</b>
-      <b aria-hidden="true">{children}</b>
-      <b aria-hidden="true">{children}</b>
     </Element>
   );
 };

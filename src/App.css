@@ -12,6 +12,32 @@
     cursor: none;
 }
 
+/* Home page: single-screen layout */
+.home-page {
+  width: 100%;
+  height: calc(100dvh - 64px);
+  overflow: hidden;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .home-page {
+    height: calc(100dvh - 68px);
+  }
+}
+
+@media (min-width: 768px) {
+  .home-page {
+    height: calc(100dvh - 72px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page {
+    height: calc(100dvh - 80px);
+  }
+} 
+
 /* Global cursor hide */
 body {
   cursor: none;
@@ -67,6 +93,59 @@ select {
   cursor: none !important;
 }
 
+/* Custom cursor - outer circle */
+.custom-cursor-outer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    z-index: 9999;
+    will-change: transform;
+}
+
+/* Custom cursor - inner circle */
+.custom-cursor-inner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #000;
+    pointer-events: none;
+    z-index: 10000;
+    will-change: transform;
+    transition: width 0.15s ease, height 0.15s ease;
+}
+
+/* Click animation */
+.custom-cursor-inner.cursor-clicked {
+    width: 14px;
+    height: 14px;
+}
+
+/* Hide cursor outside browser viewport */
+.cursor-hidden {
+    opacity: 0;
+}
+
+/* Touchscreen devices: restore normal cursor behaviour */
+@media (hover: none), (pointer: coarse) {
+    *,
+    *::before,
+    *::after {
+        cursor: auto !important;
+    }
+
+    .custom-cursor-outer,
+    .custom-cursor-inner {
+        display: none;
+    }
+}
   
   /* Adding hover effect */
   .github-calendar .day:hover {

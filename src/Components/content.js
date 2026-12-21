@@ -1,51 +1,81 @@
-import React, { useEffect, useContext } from "react";
+
+import React, { useContext } from "react";
 import "../App.css";
 import "../index.css";
-import "@fontsource/rubik-vinyl"; 
+
+import "@fontsource/rubik-vinyl";
 import "@fontsource/karla";
 import "@fontsource/teko";
-import Typewriter from 'typewriter-effect/dist/core';
-import BelieveEffect from './Believe';
-import { WebModeContext } from "./WebModeContext";  
+
+import { WebModeContext } from "./WebModeContext";
+import { Link } from "react-router-dom";
 
 const Content = () => {
-    const { webMode } = useContext(WebModeContext);  
+  const { webMode } = useContext(WebModeContext);
+  const isLight = webMode === "Light";
 
-    useEffect(() => {
-        document.body.style.overflow = 'hidden';
-        document.body.style.cursor = 'none';
+  return (
+    <div
+  id="typewriter"
+  className={`home-page overflow-hidden ${
+    webMode === "Light" ? "text-black" : "text-gray-300"
+  } flex flex-col justify-center items-center text-center`}
+>
 
-        const typewriter = new Typewriter('#description', {
-            strings: [
-                "I am currently working in Promotional Industry as Process Associate at AWS.",
-                "I have a superb skills in Front-end Web Development.",
-                "I can work as Freelancer in Frontend Development and in Promotional Industry.",
-                "I previously worked at Arcgate (a KPO/BPO company) where I served as a Trainer, Quality Analyst, and Auditor.",
-            ],
-            autoStart: true,
-            loop: true,
-            cursor: '|',
-            deleteSpeed: 10,
-            delay: 90,
-        });
+      {/* Main Heading */}
+      <span className="font-Teko font-extrabold text-3xl sm:text-5xl lg:text-6xl">
+        HEY, WE'RE{" "}
+        <span id="meraname" className="underline">
+          APEX WORKS
+        </span>
+      </span>
 
-        return () => typewriter.stop(); // Cleanup on unmount
-    }, []);
+      {/* Introduction */}
+      <span className="font-Teko font-normal text-xl sm:text-3xl lg:text-4xl mt-1 lg:mt-2">
+        Our Passion & Expertise: The Promotional Products Industry.
+      </span>
 
-    return (
-        <div id="typewriter" className={`${webMode === "Light" ? "text-black" : "text-gray-300"} flex flex-col mt-12 lg:mt-24 justify-center items-center text-center`}>
-            <span className="font-Teko font-extrabold text-3xl lg:text-6xl">
-                HEY I AM <span id="meraname" className="underline">Purvish Sharma</span>
-            </span>
-            <span className="font-Teko font-extrabold text-2xl lg:text-6xl">
-                BUT YOU CAN CALL ME <span id="premname" className="underline">Prem</span>
-            </span>
-            <span className="w-full lg:w-1/3 m-auto text-md font-bold mt-4 lg:text-2xl mb-4">
-                <span id="description" className="font-Karla text-black-500 font-bold "></span>
-            </span>
-            {/* <BelieveEffect /> */}
-        </div>
-    );
+      <span className="font-Teko font-normal text-xl sm:text-3xl lg:text-4xl mt-1 lg:mt-2">
+        YOUR VIRTUAL ASSISTANT, BUSINESS SUPPORT & OPERATIONS PARTNER.
+      </span>
+
+      <span className="font-Teko font-normal text-xl sm:text-3xl lg:text-4xl mt-1 lg:mt-2">
+        Your behind-the-scenes company who gets things done.
+      </span>
+
+      {/* Action Buttons */}
+      <div className="flex flex-wrap justify-center items-center gap-5 mt-8 lg:mt-10">
+
+        <Link
+          to="/Purvish_Portfolio/Services"
+          className={`font-Karla font-bold text-lg px-10 py-3 rounded-full border-2
+            transition-all duration-300 shadow-md hover:scale-105
+            ${
+              isLight
+                ? "bg-black text-white border-black hover:bg-transparent hover:text-black"
+                : "bg-white text-black border-white hover:bg-transparent hover:text-white"
+            }`}
+        >
+          Services
+        </Link>
+
+        <Link
+          to="/Purvish_Portfolio/LetsTalk"
+          className={`font-Karla font-bold text-lg px-10 py-3 rounded-full border-2
+            transition-all duration-300 shadow-md hover:scale-105
+            ${
+              isLight
+                ? "bg-transparent text-black border-black hover:bg-black hover:text-white"
+                : "bg-transparent text-white border-white hover:bg-white hover:text-black"
+            }`}
+        >
+          Let's Connect
+        </Link>
+
+      </div>
+
+    </div>
+  );
 };
 
 export default Content;
