@@ -94,17 +94,22 @@ function Projects() {
   ];
 
   return (
-    <>
-    <div className="flex flex-col items-center">
-      <div className="mt-12 lg:mt-16 pb-20 lg:px-8 px-0 flex flex-col flex-wrap justify-center gap-8 lg:flex-row lg:ml-20">
-        {projects.map((project, index) => (
-          <Projectcard key={index} {...project} />
-        ))}
+  <>
+    <div className="flex flex-col items-center w-full">
+
+      <div className="mt-12 lg:mt-16 pb-20 lg:px-8 px-4 w-full max-w-7xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+          {projects.map((project, index) => (
+            <Projectcard key={project.title || index} {...project} />
+          ))}
+        </div>
       </div>
+
       <FooterForAll />
     </div>
-    </>
+  </>
   );
+
 }
 
 export default Projects;

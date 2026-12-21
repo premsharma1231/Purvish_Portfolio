@@ -20,8 +20,11 @@ function Platforms() {
 
   return (
     <div
-      className={`overflow-x-hidden flex justify-between items-center px-2 py-2 mt-3 mb-5 sm:fixed sm:bottom-5 sm:w-12 sm:ml-5 md:bottom-9 md:flex-col lg:bottom-14 lg:rounded-full 
-        ${webMode === "Light" ? "bg-gray-100" : "bg-gray-700"}`}
+      className={`fixed bottom-3 left-2 right-2 z-40 overflow-x-hidden flex justify-between items-center px-2 py-2
+  sm:bottom-5 sm:left-0 sm:right-auto sm:w-12 sm:ml-5
+  md:bottom-9 md:flex-col
+  lg:bottom-14 lg:rounded-full
+  ${webMode === "Light" ? "bg-gray-100" : "bg-gray-700"}`}
     >
       <div className="flex flex-row justify-between w-full items-center sm:flex-row md:flex-col lg:flex-col">
         {socialLinks.map(({ href, title, icon }, index) => (
